@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Build pinned Neovim nightly
-        uses: mikavilpas/neovim-action/build-nightly@4f1c9a2235ee7428930602c0ba3e4f20377b61d8 # v3.3.0
+        uses: mikavilpas/neovim-action/build-nightly@7f64ead47fd86716de76ea70b198d5d70bc03619 # v3.3.1
         with:
           commit: ${{ env.NEOVIM_NIGHTLY_COMMIT }}
 
@@ -43,7 +43,7 @@ jobs:
 
       - name: Download pinned Neovim nightly
         if: matrix.neovim.version == 'nightly'
-        uses: mikavilpas/neovim-action/restore-nightly@4f1c9a2235ee7428930602c0ba3e4f20377b61d8 # v3.3.0
+        uses: mikavilpas/neovim-action/restore-nightly@7f64ead47fd86716de76ea70b198d5d70bc03619 # v3.3.1
         with:
           commit: ${{ env.NEOVIM_NIGHTLY_COMMIT }}
 
@@ -58,7 +58,7 @@ jobs:
           version: stable
 
       - name: Run tests
-        uses: mikavilpas/neovim-action/busted@4f1c9a2235ee7428930602c0ba3e4f20377b61d8 # v3.3.0
+        uses: mikavilpas/neovim-action/busted@7f64ead47fd86716de76ea70b198d5d70bc03619 # v3.3.1
 
   build:
     name: "e2e ${{ matrix.neovim.name }}, ${{ matrix.blink.name }}"
@@ -91,7 +91,7 @@ jobs:
 
       - name: Download pinned Neovim nightly
         if: matrix.neovim.version == 'nightly'
-        uses: mikavilpas/neovim-action/restore-nightly@4f1c9a2235ee7428930602c0ba3e4f20377b61d8 # v3.3.0
+        uses: mikavilpas/neovim-action/restore-nightly@7f64ead47fd86716de76ea70b198d5d70bc03619 # v3.3.1
         with:
           commit: ${{ env.NEOVIM_NIGHTLY_COMMIT }}
 
