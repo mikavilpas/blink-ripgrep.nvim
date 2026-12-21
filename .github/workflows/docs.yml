@@ -4,4 +4,4 @@ permissions:
 on: [pull_request]
 jobs:
   check-links:
-    uses: mikavilpas/dotfiles/.github/workflows/docs.yml@95817746d92865face76e9786dad2bac36956e51 # main
+    uses: mikavilpas/dotfiles/.github/workflows/docs.yml@9b096ee9b0be1a13d71c166d755f32d47d425a4e # main
