@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: rvben/rumdl@ba563d6780c6119bd526c869a730b492c1ad54e5 # v0
+      - uses: rvben/rumdl@205caedb219a954402c061503bf9402bf0d90d8b # v0
 
   actionlint:
     runs-on: ubuntu-26.04
