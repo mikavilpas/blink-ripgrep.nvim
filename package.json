@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@mikavilpas/oxfmt-config": "3.0.3",
-    "oxfmt": "0.83.0"
+    "oxfmt": "0.84.0"
   },
   "packageManager": "pnpm@12.30.1"
 }
