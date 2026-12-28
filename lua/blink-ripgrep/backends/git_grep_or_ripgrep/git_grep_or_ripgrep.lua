@@ -9,7 +9,7 @@ function GitGrepOrRipgrepBackend.new(config)
   return self --[[@as blink-ripgrep.GitGrepOrRipgrepBackend]]
 end
 
-function GitGrepOrRipgrepBackend:get_matches(prefix, context, resolve)
+function GitGrepOrRipgrepBackend:get_matches(prefix, context, callback)
   local cwd = assert(vim.uv.cwd())
 
   if self.config.debug then
@@ -64,7 +64,7 @@ function GitGrepOrRipgrepBackend:get_matches(prefix, context, resolve)
 
     GitGrepOrRipgrepBackend.schedule_if_needed(function()
       local cancellation_function =
-        backend:get_matches(prefix, context, resolve)
+        backend:get_matches(prefix, context, callback)
       if cancellation_function then
         git_task:on_cancel(cancellation_function)
       end
@@ -89,7 +89,7 @@ function GitGrepOrRipgrepBackend:is_git_available(cwd)
 
   ---@type vim.SystemObj
   local job
-  local gitjob = task.new(function(resolve)
+  local gitjob = task.new(function(callback)
     job = vim.system({
       -- git allows checking if the current directory is a git repository this way
       "git",
@@ -97,7 +97,7 @@ function GitGrepOrRipgrepBackend:is_git_available(cwd)
       "--is-inside-work-tree",
     }, {
       cwd = cwd,
-    }, resolve)
+    }, callback)
   end)
   gitjob:on_cancel(function()
     job:kill(9)
