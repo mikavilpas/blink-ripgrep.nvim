@@ -43,7 +43,7 @@ local plugins = {
   {
     "saghen/blink.cmp",
     -- renovate: datasource=git-refs packageName=https://github.com/Saghen/blink.cmp
-    commit = "548789e0c5c799405d78fca3c89b2f855c1e5d10",
+    commit = "450825b13c2a0053ce045c7401593e55343aa8db",
     dependencies = {
       {
         "saghen/blink.lib",
