@@ -201,8 +201,8 @@ importers:
         specifier: 3.0.1
         version: 3.0.1(oxlint-tsgolint@7.1.2000)(oxlint@1.99.0(oxlint-tsgolint@7.1.2000))
       '@tui-sandbox/library':
-        specifier: 13.0.7
-        version: 13.0.7(cypress@16.7.0)(oxfmt@0.84.0)(prettier@3.9.9)(type-fest@6.0.3)(typescript@7.1.2)(wait-on@9.5.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(zod@4.6.7)
+        specifier: 14.0.0
+        version: 14.0.0(cypress@16.7.0)(oxfmt@0.84.0)(prettier@3.9.9)(type-fest@6.0.3)(typescript@7.1.2)(wait-on@9.5.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(zod@4.6.7)
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -731,14 +731,14 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@trpc/client@11.36.15':
-    resolution: {integrity: sha512-2vtexava9PsC7GM/G7QXjDeSFnOxTD+tzJ6oSPw96TKyoyatO6mkvRsvNkVWCvQwuTZt03CZUY1eDaokTga33A==}
+  '@trpc/client@11.37.2':
+    resolution: {integrity: sha512-OjypqhC9UFWAKAkZ0uLHNlnNti7bsClL0rJJb6YAz6igwLY1hWFhCxA81Cf/YIpLjy7L1MlpuwtW164UDxhrnA==}
     peerDependencies:
-      '@trpc/server': 11.36.15
+      '@trpc/server': 11.37.2
       typescript: '>=5.7.2'
 
-  '@trpc/server@11.36.15':
-    resolution: {integrity: sha512-DVkajQXJurSAmRZvMHje2FdHR31y90S9agENaDf3LTJDvQR5l9c2wVn/66mL/VTUnmWzw8yVVi93cyPr87q9rA==}
+  '@trpc/server@11.37.2':
+    resolution: {integrity: sha512-JiDQhI5lFWBf2x0uBEVFrKCLaaBGMSCBgM92SCOWH11SHcfw57Uh8GUpV9veYQ7r7y17lrIxOachtxE3kPZt5A==}
     peerDependencies:
       '@types/aws-lambda': '*'
       '@types/express': '*'
@@ -758,12 +758,12 @@ packages:
       next:
         optional: true
 
-  '@tui-sandbox/library@13.0.7':
-    resolution: {integrity: sha512-m/TRZy/4bNeIAmT71gtoDTTzO0kIfGHp/wObc0clvMA1eG+ehyLGfDR9YwgvCg+PMkaD1qY2pCDIRBsT+6pE0w==}
+  '@tui-sandbox/library@14.0.0':
+    resolution: {integrity: sha512-CC9mZsJ4M+LvBTNU9g2ZNez0c56eC/EAnm3ieu/SRqBUrf7wHqzuhfjoSYIKsJEnhqrvoQzPERUvJd88UtMF7Q==}
     engines: {node: '>=24.0.0'}
     hasBin: true
     peerDependencies:
-      cypress: ^13 || ^14 || ^15
+      cypress: ^16
       oxfmt: '>=0.56.0'
       prettier: '>=3.3.3'
       type-fest: '>=4.27.0'
@@ -2130,20 +2130,20 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@trpc/client@11.36.15(@trpc/server@11.36.15(typescript@7.1.2))(typescript@7.1.2)':
+  '@trpc/client@11.37.2(@trpc/server@11.37.2(typescript@7.1.2))(typescript@7.1.2)':
     dependencies:
-      '@trpc/server': 11.36.15(typescript@7.1.2)
+      '@trpc/server': 11.37.2(typescript@7.1.2)
       typescript: 7.1.2
 
-  '@trpc/server@11.36.15(typescript@7.1.2)':
+  '@trpc/server@11.37.2(typescript@7.1.2)':
     dependencies:
       typescript: 7.1.2
 
-  '@tui-sandbox/library@13.0.7(cypress@16.7.0)(oxfmt@0.84.0)(prettier@3.9.9)(type-fest@6.0.3)(typescript@7.1.2)(wait-on@9.5.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(zod@4.6.7)':
+  '@tui-sandbox/library@14.0.0(cypress@16.7.0)(oxfmt@0.84.0)(prettier@3.9.9)(type-fest@6.0.3)(typescript@7.1.2)(wait-on@9.5.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(zod@4.6.7)':
     dependencies:
       '@catppuccin/palette': 1.8.0
-      '@trpc/client': 11.36.15(@trpc/server@11.36.15(typescript@7.1.2))(typescript@7.1.2)
-      '@trpc/server': 11.36.15(typescript@7.1.2)
+      '@trpc/client': 11.37.2(@trpc/server@11.37.2(typescript@7.1.2))(typescript@7.1.2)
+      '@trpc/server': 11.37.2(typescript@7.1.2)
       '@xterm/addon-clipboard': 0.2.0
       '@xterm/addon-fit': 0.11.0
       '@xterm/addon-unicode11': 0.9.0
