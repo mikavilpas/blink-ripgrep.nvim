@@ -1,4 +1,4 @@
----@module "blink-ripgrep.backends.git_grep.git_grep_parser"
+---@module "blink-ripgrep.backends.search_output_parser"
 
 local documentation = {}
 
@@ -12,7 +12,7 @@ vim.api.nvim_set_hl(0, "BlinkRipgrepMatch", { link = "Search", default = true })
 
 ---@param config blink-ripgrep.Options
 ---@param draw_opts blink.cmp.CompletionDocumentationDrawOpts
----@param file blink-ripgrep.RipgrepFile | blink-ripgrep.GitgrepFile
+---@param file blink-ripgrep.MatchedFile
 ---@param match blink-ripgrep.Match | blink-ripgrep.Match
 function documentation.render_item_documentation(config, draw_opts, file, match)
   local bufnr = draw_opts.window:get_buf()
