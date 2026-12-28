@@ -5,7 +5,6 @@ local M = {}
 
 ---@class blink-ripgrep.RipgrepFile
 ---@field type "ripgrep"
----@field language string the treesitter language of the file, used to determine what grammar to highlight the preview with
 ---@field matches table<string,blink-ripgrep.Match>
 ---@field path string the path of the file
 
@@ -50,15 +49,8 @@ function M.parse(ripgrep_output, cwd)
           relative_filename = filename:sub(#cwd + 2)
         end
 
-        local ft = vim.filetype.match({ filename = filename })
-        local ext = vim.fn.fnamemodify(filename, ":e")
-        local language = ft
-          or vim.treesitter.language.get_lang(ext or "text")
-          or ext
-
         output.files[filename] = {
           type = "ripgrep",
-          language = language,
           matches = {},
           path = relative_filename,
         }
