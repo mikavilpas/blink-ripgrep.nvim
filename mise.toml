@@ -4,6 +4,7 @@ ripgrep = "16.0.0"
 "aqua:Kampfkarren/selene" = "0.33.0"
 "github:JohnnyMorganz/stylua" = "2.7.0"
 "github:rvben/rumdl" = "0.4.4"
+hyperfine = "2.0.0"
 
 [env]
 _.path = ["lua_modules/bin"]
@@ -11,7 +12,7 @@ _.path = ["lua_modules/bin"]
 [tasks]
 test = "luarocks test --local"
 test-focus = "luarocks test --local -- --filter focus"
-format = "stylua lua/ spec/ integration-tests/"
+format = "stylua lua/ spec/ integration-tests/ mise-tasks/ scripts/"
 
 [tasks.check]
 description = "Check the code for errors (lint + test + format)"
@@ -29,7 +30,7 @@ mise tasks
 [tasks.lint]
 description = "Lint the codebase"
 run = """
-selene ./lua/ ./spec/
+selene ./lua/ ./spec/ ./mise-tasks/ ./scripts/
 
 if rg "#focus" --glob "*.lua" ./spec/; then
   echo "\n";
