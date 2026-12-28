@@ -13,7 +13,6 @@ function RipgrepCommand.get_command(prefix, options)
   local cmd = {
     "rg",
     "--no-config",
-    "--json",
     "--word-regexp",
     "--max-filesize=" .. options.backend.ripgrep.max_filesize,
     options.backend.ripgrep.search_casing,
@@ -22,6 +21,19 @@ function RipgrepCommand.get_command(prefix, options)
   for _, option in ipairs(options.backend.ripgrep.additional_rg_options) do
     table.insert(cmd, option)
   end
+
+  -- The output format that the parser expects. These are after the user's
+  -- options so that the user's options can't change the format.
+  vim.list_extend(cmd, {
+    "--no-heading",
+    "--color=never",
+    "--line-number",
+    "--column",
+    "--only-matching",
+    -- use null bytes as separators because they can't be a part of file names
+    "--null",
+    "--field-match-separator=\\x00",
+  })
 
   table.insert(cmd, "--")
   table.insert(cmd, prefix .. "[\\w_-]+")
@@ -55,17 +67,17 @@ function RipgrepCommand:debugify_for_shell()
   -- print the command to :messages for hacky debugging, but don't show it
   -- in the ui so that it doesn't interrupt the user's work
   local debug_cmd = vim.deepcopy(self.command)
-  assert(#debug_cmd >= 9)
 
-  -- The pattern is not compatible with shell syntax, so escape it
-  -- separately. The user should be able to copy paste it into their posix
-  -- compatible terminal.
-  local pattern = debug_cmd[8]
-  assert(pattern)
-  debug_cmd[8] = "'" .. pattern .. "'"
-
-  assert(debug_cmd[9])
-  debug_cmd[9] = vim.fn.fnameescape(debug_cmd[9])
+  -- The pattern and the separator are not compatible with shell syntax, so
+  -- quote them. The user should be able to copy paste the command into their
+  -- posix compatible terminal.
+  for i, argument in ipairs(debug_cmd) do
+    if argument == self.root then
+      debug_cmd[i] = vim.fn.fnameescape(argument)
+    elseif argument:find("\\", 1, true) then
+      debug_cmd[i] = "'" .. argument .. "'"
+    end
+  end
 
   local things = table.concat(debug_cmd, " ")
   vim.api.nvim_exec2("echomsg " .. vim.fn.string(things), {})

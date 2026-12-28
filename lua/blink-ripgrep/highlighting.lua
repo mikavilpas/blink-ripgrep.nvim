@@ -24,7 +24,7 @@ end
 --- is.
 ---@param bufnr number
 ---@param match blink-ripgrep.Match
----@param file blink-ripgrep.GitgrepFile | blink-ripgrep.RipgrepFile
+---@param file blink-ripgrep.MatchedFile
 ---@param highlight_ns_id number
 ---@param context_preview blink-ripgrep.NumberedLine[]
 ---@param debug boolean

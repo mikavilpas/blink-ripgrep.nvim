@@ -12,17 +12,13 @@ vim.opt.runtimepath:prepend(vim.fs.dirname(vim.fs.dirname(script)))
 local args = _G.arg -- set by nvim -l
 local backend, path, cwd = args[1], args[2], args[3]
 
-local git_grep = require("blink-ripgrep.backends.git_grep.git_grep_parser")
-local ripgrep = require("blink-ripgrep.backends.ripgrep.ripgrep_parser")
+local parser = require("blink-ripgrep.backends.search_output_parser")
 
 local file = assert(io.open(path, "rb"))
 local output = file:read("*a")
 file:close()
 
-if backend == "gitgrep" then
-  git_grep.parse_output(vim.split(output, "\n"), cwd)
-elseif backend == "ripgrep" then
-  ripgrep.parse(vim.split(output, "\n"), cwd)
-else
-  assert(backend == "none", "unknown backend")
+if backend ~= "none" then
+  assert(backend == "gitgrep" or backend == "ripgrep", "unknown backend")
+  parser.parse(output, cwd, backend)
 end

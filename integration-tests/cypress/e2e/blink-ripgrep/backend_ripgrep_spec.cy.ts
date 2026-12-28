@@ -259,7 +259,7 @@ describe("in debug mode", () => {
         })
         cy.typeIntoTerminal("{enter}")
 
-        // The results will be 5-10 lines of jsonl.
+        // The results will be 5-10 lines.
         // Somewhere in the results, we should see the match, if the search was
         // successful.
         cy.contains(`spaceroni-macaroni`)

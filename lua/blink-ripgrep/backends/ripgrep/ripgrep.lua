@@ -76,14 +76,9 @@ function RipgrepBackend:get_matches(prefix, _, callback)
         return
       end
 
-      local lines = vim.split(result.stdout, "\n")
       local cwd = vim.uv.cwd() or ""
-
-      local parsed =
-        require("blink-ripgrep.backends.ripgrep.ripgrep_parser").parse(
-          lines,
-          cwd
-        )
+      local parser = require("blink-ripgrep.backends.search_output_parser")
+      local parsed = parser.parse(result.stdout, cwd, "ripgrep")
       local kinds = require("blink.cmp.types").CompletionItemKind
 
       ---@type table<string, blink.cmp.CompletionItem>

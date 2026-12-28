@@ -78,9 +78,8 @@ function GitGrepBackend:get_matches(prefix, _, callback)
         return
       end
 
-      local lines = vim.split(result.stdout, "\n")
-      local parser = require("blink-ripgrep.backends.git_grep.git_grep_parser")
-      local output = parser.parse_output(lines, cwd)
+      local parser = require("blink-ripgrep.backends.search_output_parser")
+      local output = parser.parse(result.stdout, cwd, "gitgrep")
 
       ---@type table<string, blink.cmp.CompletionItem>
       local items = {}
