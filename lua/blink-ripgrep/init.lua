@@ -121,7 +121,7 @@ function RgSource:enabled()
   return true
 end
 
-function RgSource:get_completions(context, resolve)
+function RgSource:get_completions(context, callback)
   assert(self.config.mode ~= "off")
 
   ---@type blink-ripgrep.Backend | nil
@@ -147,11 +147,11 @@ function RgSource:get_completions(context, resolve)
   local prefix = self.get_prefix(context)
 
   if string.len(prefix) < self.config.prefix_min_len then
-    resolve()
+    callback()
     return
   end
 
-  local cancellation_function = backend:get_matches(prefix, context, resolve)
+  local cancellation_function = backend:get_matches(prefix, context, callback)
   return cancellation_function
 end
 

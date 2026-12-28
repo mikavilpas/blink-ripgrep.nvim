@@ -6,11 +6,11 @@ local Backend = {}
 --- the search in case the user has canceled the completion.
 ---@param prefix string
 ---@param context blink.cmp.Context
----@param resolve fun(response?: blink.cmp.CompletionResponse)
+---@param callback fun(response?: blink.cmp.CompletionResponse)
 ---@return nil | fun(): nil
 -- selene: allow(unused_variable)
 ---@diagnostic disable-next-line: unused-local
-function Backend:get_matches(prefix, context, resolve)
+function Backend:get_matches(prefix, context, callback)
   -- This function should be overridden by the backend
   error("get_matches not implemented in backend")
 end

@@ -32,7 +32,7 @@ function RipgrepBackend.new(config)
   return self --[[@as blink-ripgrep.RipgrepBackend]]
 end
 
-function RipgrepBackend:get_matches(prefix, _, resolve)
+function RipgrepBackend:get_matches(prefix, _, callback)
   -- builtin default command
   local command_module =
     require("blink-ripgrep.backends.ripgrep.ripgrep_command")
@@ -45,7 +45,7 @@ function RipgrepBackend:get_matches(prefix, _, resolve)
       debug.add_debug_invocation({ "ignored-because-no-command" })
     end
 
-    resolve()
+    callback()
     return
   end
 
@@ -55,7 +55,7 @@ function RipgrepBackend:get_matches(prefix, _, resolve)
       debug.add_debug_message("skipping search in ignored path" .. cmd.root)
       debug.add_debug_invocation({ "ignored", cmd.root })
     end
-    resolve()
+    callback()
 
     return
   end
@@ -72,7 +72,7 @@ function RipgrepBackend:get_matches(prefix, _, resolve)
   local rg = vim.system(cmd.command, nil, function(result)
     vim.schedule(function()
       if result.code ~= 0 then
-        resolve()
+        callback()
         return
       end
 
@@ -126,7 +126,7 @@ function RipgrepBackend:get_matches(prefix, _, resolve)
       -- Had some issues with E550, might be fixed upstream nowadays. See
       -- https://github.com/mikavilpas/blink-ripgrep.nvim/issues/53
       vim.schedule(function()
-        resolve({
+        callback({
           -- Whether blink.cmp should request items when deleting characters
           -- from the keyword (e.g. "foo|" -> "fo|") Note that any
           -- non-alphanumeric characters will always request new items

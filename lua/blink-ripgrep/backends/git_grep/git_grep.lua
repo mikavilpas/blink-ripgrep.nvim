@@ -35,7 +35,7 @@ function GitGrepBackend.new(config)
   return self --[[@as blink-ripgrep.GitGrepBackend]]
 end
 
-function GitGrepBackend:get_matches(prefix, _, resolve)
+function GitGrepBackend:get_matches(prefix, _, callback)
   local command_module =
     require("blink-ripgrep.backends.git_grep.gitgrep_command")
 
@@ -49,7 +49,7 @@ function GitGrepBackend:get_matches(prefix, _, resolve)
       debug.add_debug_invocation({ "ignored-because-no-command" })
     end
 
-    resolve()
+    callback()
     return
   end
 
@@ -74,7 +74,7 @@ function GitGrepBackend:get_matches(prefix, _, resolve)
             )
           )
         end
-        resolve()
+        callback()
         return
       end
 
@@ -116,7 +116,7 @@ function GitGrepBackend:get_matches(prefix, _, resolve)
       -- Had some issues with E550, might be fixed upstream nowadays. See
       -- https://github.com/mikavilpas/blink-ripgrep.nvim/issues/53
       vim.schedule(function()
-        resolve({
+        callback({
           -- Whether blink.cmp should request items when deleting characters
           -- from the keyword (e.g. "foo|" -> "fo|") Note that any
           -- non-alphanumeric characters will always request new items
