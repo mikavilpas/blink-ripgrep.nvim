@@ -113,22 +113,17 @@ function GitGrepBackend:get_matches(prefix, _, callback)
         end
       end
 
-      -- Had some issues with E550, might be fixed upstream nowadays. See
-      -- https://github.com/mikavilpas/blink-ripgrep.nvim/issues/53
-      vim.schedule(function()
-        callback({
-          -- Whether blink.cmp should request items when deleting characters
-          -- from the keyword (e.g. "foo|" -> "fo|") Note that any
-          -- non-alphanumeric characters will always request new items
-          -- (excluding `-` and `_`)
-          is_incomplete_forward = false,
-          -- Whether blink.cmp should request items when adding characters to
-          -- the keyword (e.g. "fo|" -> "foo|") Note that any non-alphanumeric
-          -- characters will always request new items (excluding `-` and `_`)
-          is_incomplete_backward = false,
-          items = vim.tbl_values(items),
-        })
-      end)
+      callback({
+        -- Whether blink.cmp should request items when deleting characters from
+        -- the keyword (e.g. "foo|" -> "fo|") Note that any non-alphanumeric
+        -- characters will always request new items (excluding `-` and `_`)
+        is_incomplete_forward = false,
+        -- Whether blink.cmp should request items when adding characters to the
+        -- keyword (e.g. "fo|" -> "foo|") Note that any non-alphanumeric
+        -- characters will always request new items (excluding `-` and `_`)
+        is_incomplete_backward = false,
+        items = vim.tbl_values(items),
+      })
     end)
   end)
 
