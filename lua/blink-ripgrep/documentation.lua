@@ -40,14 +40,20 @@ function documentation.render_item_documentation(config, draw_opts, file, match)
   -- TODO add extmark highlighting for the divider line like in blink
   vim.api.nvim_buf_set_lines(bufnr, 0, -1, true, text)
 
+  -- PERF: detecting the filetype is slow, so only do it for the file that is
+  -- being displayed, not for all the files that have matches
   local filetype = vim.filetype.match({ filename = file.path })
+  local extension = vim.fn.fnamemodify(file.path, ":e")
+  local language = filetype
+    or vim.treesitter.language.get_lang(extension)
+    or extension
   local parser_name = vim.treesitter.language.get_lang(filetype or "")
   local parser_installed = parser_name
     and pcall(function()
-      local parser, err = vim.treesitter.get_parser(nil, file.language, {})
+      local parser, err = vim.treesitter.get_parser(nil, language, {})
       assert(
         parser,
-        "failed to get parser for " .. file.language .. ": " .. tostring(err)
+        "failed to get parser for " .. language .. ": " .. tostring(err)
       )
       return parser
     end)
@@ -61,11 +67,7 @@ function documentation.render_item_documentation(config, draw_opts, file, match)
       -- neovim. It might not be perfect but it's much better
       -- than no colors at all
       vim.schedule(function()
-        vim.api.nvim_set_option_value(
-          "filetype",
-          file.language,
-          { buf = bufnr }
-        )
+        vim.api.nvim_set_option_value("filetype", language, { buf = bufnr })
         vim.api.nvim_buf_call(bufnr, function()
           vim.cmd("syntax on")
         end)

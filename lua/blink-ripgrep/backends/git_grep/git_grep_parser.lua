@@ -7,57 +7,60 @@ local GitGrepParser = {}
 
 ---@class(exact) blink-ripgrep.GitgrepFile
 ---@field type "gitgrep"
----@field language string the treesitter language of the file, used to determine what grammar to highlight the preview with
 ---@field matches table<string,blink-ripgrep.Match>
 ---@field path string the path of the file
 
+-- Each matched text is only included once, for the first file it is found in.
+-- There is no useful way to display the same match multiple times.
+--
+-- PERF: this blocks the editor and runs for every match in the project, so
+-- avoid doing anything expensive here. Work that is only needed for displaying
+-- a single item belongs in the documentation rendering.
 ---@param lines string[]
 ---@param cwd string
 function GitGrepParser.parse_output(lines, cwd)
   ---@type blink-ripgrep.GitgrepOutput
   local output = { files = {} }
 
+  ---@type table<string, boolean>
+  local seen_texts = {}
+
   for _, line in ipairs(lines) do
-    -- selene: allow(empty_if)
-    if line == "" or not line then
-      -- ignore
-    else
+    if line ~= "" then
       -- example line:
       -- other-file.lua\\0003\\00014\\0Hippopotamus234
-      local parts = vim.split(line, "\0")
-      assert(#parts == 4, "Unexpected parts in line: " .. line)
-      local filename = parts[1]
-      local line_number = assert(tonumber(parts[2]))
-      local start_col = assert(tonumber(parts[3])) - 1
-      local text = parts[4]
-
-      local relative_filename = filename
-      if filename:sub(1, #cwd) == cwd then
-        relative_filename = filename:sub(#cwd + 2)
+      --
+      -- (%z matches a null byte, %Z matches anything else)
+      local filename, line_number, column, text =
+        line:match("^(%Z+)%z(%d+)%z(%d+)%z(%Z*)$")
+      if not filename then
+        error("Unexpected parts in line: " .. line)
       end
 
-      local file = output.files[relative_filename]
-      if not file then
-        local ft = vim.filetype.match({ filename = filename })
-        local ext = vim.fn.fnamemodify(filename, ":e")
-        local language = ft
-          or vim.treesitter.language.get_lang(ext or "text")
-          or ext
+      if not seen_texts[text] then
+        seen_texts[text] = true
 
-        file = {
-          type = "gitgrep",
-          language = language,
-          matches = {},
-          path = relative_filename,
-        }
-        output.files[relative_filename] = file
-      end
-      if not file.matches[text] then
+        local relative_filename = filename
+        if filename:sub(1, #cwd) == cwd then
+          relative_filename = filename:sub(#cwd + 2)
+        end
+
+        local file = output.files[relative_filename]
+        if not file then
+          file = {
+            type = "gitgrep",
+            matches = {},
+            path = relative_filename,
+          }
+          output.files[relative_filename] = file
+        end
+
+        local start_col = assert(tonumber(column)) - 1
         file.matches[text] = {
           match = { text = text },
           start_col = start_col,
           end_col = start_col + #text,
-          line_number = line_number,
+          line_number = assert(tonumber(line_number)),
         }
       end
     end
