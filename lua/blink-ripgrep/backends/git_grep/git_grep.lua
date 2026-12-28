@@ -117,7 +117,14 @@ function GitGrepBackend:get_matches(prefix, _, resolve)
       -- https://github.com/mikavilpas/blink-ripgrep.nvim/issues/53
       vim.schedule(function()
         resolve({
+          -- Whether blink.cmp should request items when deleting characters
+          -- from the keyword (e.g. "foo|" -> "fo|") Note that any
+          -- non-alphanumeric characters will always request new items
+          -- (excluding `-` and `_`)
           is_incomplete_forward = false,
+          -- Whether blink.cmp should request items when adding characters to
+          -- the keyword (e.g. "fo|" -> "foo|") Note that any non-alphanumeric
+          -- characters will always request new items (excluding `-` and `_`)
           is_incomplete_backward = false,
           items = vim.tbl_values(items),
         })
