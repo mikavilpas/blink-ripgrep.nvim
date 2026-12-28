@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.9](https://github.com/mikavilpas/blink-ripgrep.nvim/compare/v2.2.8...v2.2.9) (2026-12-28)
+
+
+### Bug Fixes
+
+* **perf:** avoid doing extra work for more speed ([#1187](https://github.com/mikavilpas/blink-ripgrep.nvim/issues/1187)) ([4ecda6a](https://github.com/mikavilpas/blink-ripgrep.nvim/commit/4ecda6a0f272cb368c1a573190dfe3d349e05265))
+
 ## [2.2.8](https://github.com/mikavilpas/blink-ripgrep.nvim/compare/v2.2.7...v2.2.8) (2026-12-28)
 
 
