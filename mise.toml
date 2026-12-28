@@ -1,6 +1,6 @@
 [tools]
 ripgrep = "16.0.0"
-lua = "5.1"
+"vfox:jdx/vfox-lua" = "5.1"
 "aqua:Kampfkarren/selene" = "0.33.0"
 "github:JohnnyMorganz/stylua" = "2.7.0"
 "github:rvben/rumdl" = "0.4.4"
