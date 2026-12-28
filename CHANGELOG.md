@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.8](https://github.com/mikavilpas/blink-ripgrep.nvim/compare/v2.2.7...v2.2.8) (2026-12-28)
+
+
+### Bug Fixes
+
+* **perf:** avoid expensive filetype detection for every match ([#1185](https://github.com/mikavilpas/blink-ripgrep.nvim/issues/1185)) ([267dc0e](https://github.com/mikavilpas/blink-ripgrep.nvim/commit/267dc0ea8630d41fef64b3760cd9a3b2ddf9771e))
+
 ## [2.2.7](https://github.com/mikavilpas/blink-ripgrep.nvim/compare/v2.2.6...v2.2.7) (2026-11-13)
 
 
