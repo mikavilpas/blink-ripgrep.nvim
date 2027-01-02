@@ -1,0 +1,15 @@
+name: Commitlint
+on:
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  commitlint:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: mikavilpas/mika-config/packages/commitlint-rs-action@710c35db3d50af41912a91f350e924bdb8b78746 # @mikavilpas/commitlint-rs-action@1.0.2
